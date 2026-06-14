@@ -1,0 +1,2119 @@
+{
+  "organizations": [
+    {
+      "id": "org-001",
+      "name": "总公司",
+      "type": "org",
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "dept-001",
+      "name": "市场营销部",
+      "parentId": "org-001",
+      "type": "department",
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "dept-002",
+      "name": "数据运营部",
+      "parentId": "org-001",
+      "type": "department",
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "proj-001",
+      "name": "618大促项目",
+      "parentId": "dept-001",
+      "type": "project",
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "proj-002",
+      "name": "双11营销项目",
+      "parentId": "dept-001",
+      "type": "project",
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    }
+  ],
+  "roles": [
+    {
+      "id": "role-001",
+      "name": "超级管理员",
+      "code": "super_admin",
+      "description": "拥有系统所有权限",
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "role-002",
+      "name": "组织管理员",
+      "code": "org_admin",
+      "description": "组织级管理员",
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "role-003",
+      "name": "部门主管",
+      "code": "dept_manager",
+      "description": "部门管理员",
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "role-004",
+      "name": "营销专员",
+      "code": "marketing",
+      "description": "营销活动创建与管理",
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "role-005",
+      "name": "审核人员",
+      "code": "auditor",
+      "description": "内容审核",
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "role-006",
+      "name": "数据分析师",
+      "code": "analyst",
+      "description": "数据分析",
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    }
+  ],
+  "permissions": [
+    {
+      "id": "p-001",
+      "code": "campaign:view",
+      "name": "查看活动",
+      "type": "menu",
+      "resource": "campaign",
+      "action": "view"
+    },
+    {
+      "id": "p-002",
+      "code": "campaign:create",
+      "name": "创建活动",
+      "type": "button",
+      "resource": "campaign",
+      "action": "create"
+    },
+    {
+      "id": "p-003",
+      "code": "campaign:edit",
+      "name": "编辑活动",
+      "type": "button",
+      "resource": "campaign",
+      "action": "edit"
+    },
+    {
+      "id": "p-004",
+      "code": "campaign:delete",
+      "name": "删除活动",
+      "type": "button",
+      "resource": "campaign",
+      "action": "delete"
+    },
+    {
+      "id": "p-005",
+      "code": "campaign:start",
+      "name": "启动活动",
+      "type": "button",
+      "resource": "campaign",
+      "action": "start"
+    },
+    {
+      "id": "p-006",
+      "code": "channel:view",
+      "name": "查看渠道",
+      "type": "menu",
+      "resource": "channel",
+      "action": "view"
+    },
+    {
+      "id": "p-007",
+      "code": "channel:config",
+      "name": "配置渠道",
+      "type": "button",
+      "resource": "channel",
+      "action": "config"
+    },
+    {
+      "id": "p-008",
+      "code": "template:view",
+      "name": "查看模板",
+      "type": "menu",
+      "resource": "template",
+      "action": "view"
+    },
+    {
+      "id": "p-009",
+      "code": "template:create",
+      "name": "创建模板",
+      "type": "button",
+      "resource": "template",
+      "action": "create"
+    },
+    {
+      "id": "p-010",
+      "code": "template:edit",
+      "name": "编辑模板",
+      "type": "button",
+      "resource": "template",
+      "action": "edit"
+    },
+    {
+      "id": "p-011",
+      "code": "audience:view",
+      "name": "查看分群",
+      "type": "menu",
+      "resource": "audience",
+      "action": "view"
+    },
+    {
+      "id": "p-012",
+      "code": "audience:create",
+      "name": "创建分群",
+      "type": "button",
+      "resource": "audience",
+      "action": "create"
+    },
+    {
+      "id": "p-013",
+      "code": "analytics:view",
+      "name": "查看分析",
+      "type": "menu",
+      "resource": "analytics",
+      "action": "view"
+    },
+    {
+      "id": "p-014",
+      "code": "approval:view",
+      "name": "查看审批",
+      "type": "menu",
+      "resource": "approval",
+      "action": "view"
+    },
+    {
+      "id": "p-015",
+      "code": "approval:approve",
+      "name": "审批操作",
+      "type": "button",
+      "resource": "approval",
+      "action": "approve"
+    },
+    {
+      "id": "p-016",
+      "code": "permission:view",
+      "name": "查看权限",
+      "type": "menu",
+      "resource": "permission",
+      "action": "view"
+    },
+    {
+      "id": "p-017",
+      "code": "permission:manage",
+      "name": "管理权限",
+      "type": "button",
+      "resource": "permission",
+      "action": "manage"
+    },
+    {
+      "id": "p-018",
+      "code": "scheduler:view",
+      "name": "查看调度",
+      "type": "menu",
+      "resource": "scheduler",
+      "action": "view"
+    },
+    {
+      "id": "p-019",
+      "code": "scheduler:create",
+      "name": "创建任务",
+      "type": "button",
+      "resource": "scheduler",
+      "action": "create"
+    },
+    {
+      "id": "p-020",
+      "code": "monitor:view",
+      "name": "查看监控",
+      "type": "menu",
+      "resource": "monitor",
+      "action": "view"
+    }
+  ],
+  "rolePermissions": [
+    {
+      "roleId": "role-001",
+      "permissionId": "p-001"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-002"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-003"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-004"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-005"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-006"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-007"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-008"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-009"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-010"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-011"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-012"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-013"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-014"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-015"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-016"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-017"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-018"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-019"
+    },
+    {
+      "roleId": "role-001",
+      "permissionId": "p-020"
+    }
+  ],
+  "users": [
+    {
+      "id": "user-001",
+      "username": "admin",
+      "email": "admin@example.com",
+      "phone": "13800138000",
+      "roleId": "role-001",
+      "organizationId": "org-001",
+      "departmentId": "dept-001",
+      "status": "active",
+      "createdAt": "2026-06-14T09:51:29.896Z",
+      "password": "$2a$10$tFpakuM8vIVx43vOBFUYaOUyjyK3jJOmIiCZDWwxGVYMsy1OqEDC."
+    },
+    {
+      "id": "user-002",
+      "username": "marketer",
+      "email": "marketer@example.com",
+      "phone": "13800138001",
+      "roleId": "role-004",
+      "organizationId": "org-001",
+      "departmentId": "dept-001",
+      "status": "active",
+      "createdAt": "2026-06-14T09:51:29.896Z",
+      "password": "$2a$10$keTh42OCuptf8i1pjBAXSe8ZKKCG6YE2E0bbKaQkcdGiLXCQUBIuO"
+    },
+    {
+      "id": "user-003",
+      "username": "auditor",
+      "email": "auditor@example.com",
+      "phone": "13800138002",
+      "roleId": "role-005",
+      "organizationId": "org-001",
+      "departmentId": "dept-001",
+      "status": "active",
+      "createdAt": "2026-06-14T09:51:29.896Z",
+      "password": "$2a$10$Zw5hDqGzrfZdbFXoJI8kDuJ7/dUBcbYMWfQ/CVjxcQjly5uswZIpS"
+    },
+    {
+      "id": "user-004",
+      "username": "analyst",
+      "email": "analyst@example.com",
+      "phone": "13800138003",
+      "roleId": "role-006",
+      "organizationId": "org-001",
+      "departmentId": "dept-002",
+      "status": "active",
+      "createdAt": "2026-06-14T09:51:29.896Z",
+      "password": "$2a$10$layesYY1YpMlWbBo8xATROYrN2PTY77rzzER2ZgPECs5rDAy2DZ9q"
+    }
+  ],
+  "channels": [
+    {
+      "id": "channel-001",
+      "name": "企业邮件",
+      "type": "email",
+      "status": "active",
+      "config": {
+        "smtp": "smtp.example.com",
+        "port": 465,
+        "secure": true
+      },
+      "dailyLimit": 100000,
+      "usedToday": 15680,
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "channel-002",
+      "name": "阿里云短信",
+      "type": "sms",
+      "status": "active",
+      "config": {
+        "accessKey": "***",
+        "secret": "***",
+        "sign": "示例公司"
+      },
+      "dailyLimit": 500000,
+      "usedToday": 89420,
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "channel-003",
+      "name": "App推送",
+      "type": "push",
+      "status": "active",
+      "config": {
+        "appKey": "***",
+        "masterSecret": "***"
+      },
+      "dailyLimit": 2000000,
+      "usedToday": 328950,
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "channel-004",
+      "name": "微信公众号",
+      "type": "wechat",
+      "status": "active",
+      "config": {
+        "appId": "***",
+        "appSecret": "***"
+      },
+      "dailyLimit": 100000,
+      "usedToday": 42180,
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "channel-005",
+      "name": "钉钉通知",
+      "type": "dingtalk",
+      "status": "inactive",
+      "config": {
+        "appKey": "***",
+        "appSecret": "***"
+      },
+      "dailyLimit": 50000,
+      "usedToday": 0,
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "channel-006",
+      "name": "Webhook回调",
+      "type": "webhook",
+      "status": "active",
+      "config": {
+        "url": "https://api.example.com/webhook"
+      },
+      "dailyLimit": 10000,
+      "usedToday": 890,
+      "createdAt": "2026-06-14T09:51:29.896Z"
+    }
+  ],
+  "templates": [
+    {
+      "id": "tpl-001",
+      "name": "618活动促销邮件",
+      "channelType": "email",
+      "category": "促销活动",
+      "content": "<h1>尊敬的{{userName}}，618狂欢来袭！</h1><p>全场低至5折，点击链接立即抢购：<a href=\"{{link}}\">立即参与</a></p>",
+      "variables": [
+        {
+          "name": "userName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "link",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "version": 2,
+      "status": "approved",
+      "createdBy": "user-001",
+      "createdAt": "2026-06-14T09:51:29.896Z",
+      "updatedAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "tpl-002",
+      "name": "订单支付成功短信",
+      "channelType": "sms",
+      "category": "交易通知",
+      "content": "【示例公司】尊敬的{{userName}}，您的订单{{orderNo}}已支付成功，我们将尽快为您发货。",
+      "variables": [
+        {
+          "name": "userName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "orderNo",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "version": 1,
+      "status": "approved",
+      "createdBy": "user-001",
+      "createdAt": "2026-06-14T09:51:29.896Z",
+      "updatedAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "tpl-003",
+      "name": "专属优惠券推送",
+      "channelType": "push",
+      "category": "用户运营",
+      "content": "{{userName}}，您有一张{{amount}}元专属优惠券待领取，点击查看详情",
+      "variables": [
+        {
+          "name": "userName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "version": 1,
+      "status": "pending",
+      "createdBy": "user-002",
+      "createdAt": "2026-06-14T09:51:29.896Z",
+      "updatedAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "tpl-004",
+      "name": "生日祝福邮件",
+      "channelType": "email",
+      "category": "用户关怀",
+      "content": "<h1>生日快乐，{{userName}}！</h1><p>在这个特别的日子里，为您准备了专属生日礼包：{{gift}}</p>",
+      "variables": [
+        {
+          "name": "userName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "gift",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "version": 1,
+      "status": "draft",
+      "createdBy": "user-002",
+      "createdAt": "2026-06-14T09:51:29.896Z",
+      "updatedAt": "2026-06-14T09:51:29.896Z"
+    }
+  ],
+  "templateVersions": [],
+  "audiences": [
+    {
+      "id": "aud-001",
+      "name": "高价值活跃用户",
+      "description": "近30天有购买行为且消费金额>1000元的用户",
+      "rules": [
+        {
+          "field": "lastPurchaseDate",
+          "operator": "gte",
+          "value": "2026-05-15",
+          "logic": "and"
+        },
+        {
+          "field": "totalConsumption",
+          "operator": "gt",
+          "value": 1000,
+          "logic": "and"
+        },
+        {
+          "field": "isActive",
+          "operator": "eq",
+          "value": true,
+          "logic": "and"
+        }
+      ],
+      "estimatedCount": 28560,
+      "actualCount": 28452,
+      "status": "ready",
+      "createdBy": "user-004",
+      "createdAt": "2026-06-14T09:51:29.896Z",
+      "updatedAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "aud-002",
+      "name": "沉睡唤醒用户",
+      "description": "超过90天未登录但历史有消费的用户",
+      "rules": [
+        {
+          "field": "lastLoginDate",
+          "operator": "lte",
+          "value": "2026-03-15",
+          "logic": "and"
+        },
+        {
+          "field": "totalOrders",
+          "operator": "gt",
+          "value": 0,
+          "logic": "and"
+        }
+      ],
+      "estimatedCount": 156800,
+      "actualCount": 157230,
+      "status": "ready",
+      "createdBy": "user-004",
+      "createdAt": "2026-06-14T09:51:29.896Z",
+      "updatedAt": "2026-06-14T09:51:29.896Z"
+    },
+    {
+      "id": "aud-003",
+      "name": "新注册用户",
+      "description": "近7天新注册的用户",
+      "rules": [
+        {
+          "field": "registerDate",
+          "operator": "gte",
+          "value": "2026-06-07",
+          "logic": "and"
+        }
+      ],
+      "estimatedCount": 8920,
+      "status": "calculating",
+      "createdBy": "user-004",
+      "createdAt": "2026-06-14T09:51:29.896Z",
+      "updatedAt": "2026-06-14T09:51:29.896Z"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "camp-001",
+      "name": "618年中大促预热活动",
+      "description": "618预热阶段，针对高价值用户发送专属优惠",
+      "type": "scheduled",
+      "status": "running",
+      "organizationId": "org-001",
+      "projectId": "proj-001",
+      "audienceId": "aud-001",
+      "startTime": "2026-06-01T00:00:00.000Z",
+      "endTime": "2026-06-20T23:59:59.999Z",
+      "flowConfig": [
+        {
+          "id": "node-1",
+          "type": "start",
+          "name": "开始",
+          "config": {},
+          "children": [
+            {
+              "id": "node-2",
+              "type": "delay",
+              "name": "等待到指定时间",
+              "config": {
+                "delayType": "scheduled",
+                "time": "09:00"
+              },
+              "children": [
+                {
+                  "id": "node-3",
+                  "type": "send",
+                  "name": "发送预热邮件",
+                  "config": {
+                    "channelType": "email",
+                    "templateId": "tpl-001"
+                  },
+                  "children": [
+                    {
+                      "id": "node-4",
+                      "type": "condition",
+                      "name": "判断是否打开邮件",
+                      "config": {
+                        "event": "email_opened",
+                        "timeout": 24
+                      },
+                      "children": [
+                        {
+                          "id": "node-5",
+                          "type": "send",
+                          "name": "发送优惠券短信",
+                          "config": {
+                            "channelType": "sms",
+                            "templateId": "tpl-002"
+                          },
+                          "children": [
+                            {
+                              "id": "node-6",
+                              "type": "end",
+                              "name": "结束",
+                              "config": {}
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "abTestConfig": {
+        "enabled": true,
+        "groups": [
+          {
+            "id": "ab-1",
+            "name": "方案A",
+            "templateId": "tpl-001",
+            "trafficPercentage": 50
+          },
+          {
+            "id": "ab-2",
+            "name": "方案B",
+            "templateId": "tpl-004",
+            "trafficPercentage": 50
+          }
+        ],
+        "trafficSplit": 30,
+        "metric": "openRate",
+        "autoSelectWinner": true
+      },
+      "createdBy": "user-002",
+      "createdAt": "2026-05-25T10:00:00.000Z",
+      "updatedAt": "2026-06-10T15:30:00.000Z"
+    },
+    {
+      "id": "camp-002",
+      "name": "沉睡用户召回计划",
+      "description": "针对沉睡用户推送专属召回优惠券",
+      "type": "triggered",
+      "status": "approved",
+      "organizationId": "org-001",
+      "projectId": "proj-001",
+      "audienceId": "aud-002",
+      "startTime": "2026-06-15T00:00:00.000Z",
+      "endTime": "2026-07-15T23:59:59.999Z",
+      "flowConfig": [
+        {
+          "id": "node-1",
+          "type": "start",
+          "name": "开始",
+          "config": {},
+          "children": [
+            {
+              "id": "node-2",
+              "type": "parallel",
+              "name": "多渠道触达",
+              "config": {},
+              "children": [
+                {
+                  "id": "node-3",
+                  "type": "send",
+                  "name": "推送召回通知",
+                  "config": {
+                    "channelType": "push",
+                    "templateId": "tpl-003"
+                  },
+                  "children": [
+                    {
+                      "id": "node-5",
+                      "type": "end",
+                      "name": "结束",
+                      "config": {}
+                    }
+                  ]
+                },
+                {
+                  "id": "node-4",
+                  "type": "send",
+                  "name": "发送召回短信",
+                  "config": {
+                    "channelType": "sms",
+                    "templateId": "tpl-002"
+                  },
+                  "children": [
+                    {
+                      "id": "node-6",
+                      "type": "end",
+                      "name": "结束",
+                      "config": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "createdBy": "user-002",
+      "createdAt": "2026-06-10T14:00:00.000Z",
+      "updatedAt": "2026-06-12T09:00:00.000Z"
+    },
+    {
+      "id": "camp-003",
+      "name": "新用户欢迎礼包",
+      "description": "新用户注册后自动发送欢迎礼包",
+      "type": "triggered",
+      "status": "draft",
+      "organizationId": "org-001",
+      "projectId": "proj-002",
+      "audienceId": "aud-003",
+      "startTime": "2026-06-01T00:00:00.000Z",
+      "endTime": "2026-12-31T23:59:59.999Z",
+      "flowConfig": [
+        {
+          "id": "node-1",
+          "type": "start",
+          "name": "开始",
+          "config": {}
+        },
+        {
+          "id": "node-2",
+          "type": "end",
+          "name": "结束",
+          "config": {}
+        }
+      ],
+      "createdBy": "user-002",
+      "createdAt": "2026-06-13T10:00:00.000Z",
+      "updatedAt": "2026-06-13T16:00:00.000Z"
+    },
+    {
+      "id": "camp-004",
+      "name": "会员日专属活动",
+      "description": "每月会员日专属优惠活动",
+      "type": "recurring",
+      "status": "paused",
+      "organizationId": "org-001",
+      "projectId": "proj-001",
+      "audienceId": "aud-001",
+      "startTime": "2026-05-18T00:00:00.000Z",
+      "endTime": "2026-12-18T23:59:59.999Z",
+      "flowConfig": [
+        {
+          "id": "node-1",
+          "type": "start",
+          "name": "开始",
+          "config": {}
+        },
+        {
+          "id": "node-2",
+          "type": "end",
+          "name": "结束",
+          "config": {}
+        }
+      ],
+      "createdBy": "user-002",
+      "createdAt": "2026-05-10T10:00:00.000Z",
+      "updatedAt": "2026-06-01T09:00:00.000Z"
+    },
+    {
+      "id": "camp-005",
+      "name": "双11预售活动",
+      "description": "双11预售阶段营销活动",
+      "type": "scheduled",
+      "status": "pending",
+      "organizationId": "org-001",
+      "projectId": "proj-002",
+      "audienceId": "aud-001",
+      "startTime": "2026-10-20T00:00:00.000Z",
+      "endTime": "2026-10-31T23:59:59.999Z",
+      "flowConfig": [
+        {
+          "id": "node-1",
+          "type": "start",
+          "name": "开始",
+          "config": {}
+        },
+        {
+          "id": "node-2",
+          "type": "end",
+          "name": "结束",
+          "config": {}
+        }
+      ],
+      "createdBy": "user-002",
+      "createdAt": "2026-06-12T10:00:00.000Z",
+      "updatedAt": "2026-06-13T18:00:00.000Z"
+    }
+  ],
+  "sendRecords": [
+    {
+      "id": "send-001",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-1895",
+      "templateId": "tpl-001",
+      "status": "sent",
+      "retryCount": 2,
+      "errorMessage": "连接超时",
+      "sentAt": "2026-06-13T13:47:40.494Z",
+      "createdAt": "2026-06-13T05:14:41.922Z"
+    },
+    {
+      "id": "send-002",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-2322",
+      "templateId": "tpl-002",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T19:21:04.207Z",
+      "createdAt": "2026-06-13T22:11:14.239Z"
+    },
+    {
+      "id": "send-003",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-7326",
+      "templateId": "tpl-001",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T15:58:08.790Z",
+      "createdAt": "2026-06-12T14:03:48.926Z"
+    },
+    {
+      "id": "send-004",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-1919",
+      "templateId": "tpl-002",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T00:36:42.060Z",
+      "createdAt": "2026-06-13T09:05:02.680Z"
+    },
+    {
+      "id": "send-005",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-4427",
+      "templateId": "tpl-001",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T01:51:50.003Z",
+      "createdAt": "2026-06-13T08:14:15.301Z"
+    },
+    {
+      "id": "send-006",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-718",
+      "templateId": "tpl-002",
+      "status": "sent",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T11:01:17.884Z",
+      "createdAt": "2026-06-13T00:47:29.042Z"
+    },
+    {
+      "id": "send-007",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-1226",
+      "templateId": "tpl-001",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T10:44:08.248Z",
+      "createdAt": "2026-06-13T01:41:35.195Z"
+    },
+    {
+      "id": "send-008",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-5177",
+      "templateId": "tpl-002",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T15:06:58.529Z",
+      "createdAt": "2026-06-12T14:03:24.652Z"
+    },
+    {
+      "id": "send-009",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-5163",
+      "templateId": "tpl-001",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T09:54:34.429Z",
+      "createdAt": "2026-06-13T02:27:50.018Z"
+    },
+    {
+      "id": "send-010",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-2543",
+      "templateId": "tpl-002",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T10:08:41.223Z",
+      "createdAt": "2026-06-12T10:33:54.026Z"
+    },
+    {
+      "id": "send-011",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-9918",
+      "templateId": "tpl-001",
+      "status": "sent",
+      "retryCount": 2,
+      "errorMessage": "连接超时",
+      "sentAt": "2026-06-13T11:10:48.493Z",
+      "createdAt": "2026-06-14T03:35:03.101Z"
+    },
+    {
+      "id": "send-012",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-5943",
+      "templateId": "tpl-002",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T03:04:28.748Z",
+      "createdAt": "2026-06-13T12:47:30.413Z"
+    },
+    {
+      "id": "send-013",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-9567",
+      "templateId": "tpl-001",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T05:55:15.315Z",
+      "createdAt": "2026-06-13T11:53:07.175Z"
+    },
+    {
+      "id": "send-014",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-9046",
+      "templateId": "tpl-002",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T17:52:54.004Z",
+      "createdAt": "2026-06-12T18:26:48.654Z"
+    },
+    {
+      "id": "send-015",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-8728",
+      "templateId": "tpl-001",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T22:22:47.618Z",
+      "createdAt": "2026-06-13T03:07:43.600Z"
+    },
+    {
+      "id": "send-016",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-7882",
+      "templateId": "tpl-002",
+      "status": "sent",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T18:35:51.395Z",
+      "createdAt": "2026-06-13T21:42:49.153Z"
+    },
+    {
+      "id": "send-017",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-5419",
+      "templateId": "tpl-001",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T02:23:10.421Z",
+      "createdAt": "2026-06-12T17:35:47.372Z"
+    },
+    {
+      "id": "send-018",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-5123",
+      "templateId": "tpl-002",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T02:58:16.538Z",
+      "createdAt": "2026-06-13T22:40:20.888Z"
+    },
+    {
+      "id": "send-019",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-7715",
+      "templateId": "tpl-001",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T18:25:52.905Z",
+      "createdAt": "2026-06-13T08:22:00.947Z"
+    },
+    {
+      "id": "send-020",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-8983",
+      "templateId": "tpl-002",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T11:37:45.654Z",
+      "createdAt": "2026-06-13T01:26:55.973Z"
+    },
+    {
+      "id": "send-021",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-5769",
+      "templateId": "tpl-001",
+      "status": "sent",
+      "retryCount": 2,
+      "errorMessage": "连接超时",
+      "sentAt": "2026-06-13T12:03:47.048Z",
+      "createdAt": "2026-06-13T11:26:22.218Z"
+    },
+    {
+      "id": "send-022",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-7419",
+      "templateId": "tpl-002",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T14:03:58.046Z",
+      "createdAt": "2026-06-13T22:21:24.610Z"
+    },
+    {
+      "id": "send-023",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-311",
+      "templateId": "tpl-001",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T00:55:36.364Z",
+      "createdAt": "2026-06-13T12:47:20.790Z"
+    },
+    {
+      "id": "send-024",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-1398",
+      "templateId": "tpl-002",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T13:53:05.874Z",
+      "createdAt": "2026-06-14T07:20:25.057Z"
+    },
+    {
+      "id": "send-025",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-4043",
+      "templateId": "tpl-001",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T14:11:59.083Z",
+      "createdAt": "2026-06-14T03:38:58.613Z"
+    },
+    {
+      "id": "send-026",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-3668",
+      "templateId": "tpl-002",
+      "status": "sent",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T20:51:14.909Z",
+      "createdAt": "2026-06-12T18:45:59.882Z"
+    },
+    {
+      "id": "send-027",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-8544",
+      "templateId": "tpl-001",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T07:23:29.535Z",
+      "createdAt": "2026-06-13T16:53:33.889Z"
+    },
+    {
+      "id": "send-028",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-6959",
+      "templateId": "tpl-002",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T10:04:44.694Z",
+      "createdAt": "2026-06-14T01:59:15.385Z"
+    },
+    {
+      "id": "send-029",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-7302",
+      "templateId": "tpl-001",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T21:41:00.173Z",
+      "createdAt": "2026-06-13T19:11:52.542Z"
+    },
+    {
+      "id": "send-030",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-7590",
+      "templateId": "tpl-002",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T04:42:31.150Z",
+      "createdAt": "2026-06-14T07:24:45.288Z"
+    },
+    {
+      "id": "send-031",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-8435",
+      "templateId": "tpl-001",
+      "status": "sent",
+      "retryCount": 2,
+      "errorMessage": "连接超时",
+      "sentAt": "2026-06-13T18:35:08.749Z",
+      "createdAt": "2026-06-13T04:17:37.994Z"
+    },
+    {
+      "id": "send-032",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-3160",
+      "templateId": "tpl-002",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T20:28:52.839Z",
+      "createdAt": "2026-06-13T00:37:45.336Z"
+    },
+    {
+      "id": "send-033",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-2142",
+      "templateId": "tpl-001",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T16:31:46.642Z",
+      "createdAt": "2026-06-14T01:25:41.041Z"
+    },
+    {
+      "id": "send-034",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-7288",
+      "templateId": "tpl-002",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T17:18:25.600Z",
+      "createdAt": "2026-06-14T01:37:49.674Z"
+    },
+    {
+      "id": "send-035",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-9059",
+      "templateId": "tpl-001",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T09:52:01.900Z",
+      "createdAt": "2026-06-14T09:41:21.225Z"
+    },
+    {
+      "id": "send-036",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-7268",
+      "templateId": "tpl-002",
+      "status": "sent",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T14:40:55.717Z",
+      "createdAt": "2026-06-13T04:27:03.835Z"
+    },
+    {
+      "id": "send-037",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-1218",
+      "templateId": "tpl-001",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T03:43:59.932Z",
+      "createdAt": "2026-06-12T15:44:18.530Z"
+    },
+    {
+      "id": "send-038",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-9967",
+      "templateId": "tpl-002",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T08:43:18.191Z",
+      "createdAt": "2026-06-13T22:47:13.072Z"
+    },
+    {
+      "id": "send-039",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-9851",
+      "templateId": "tpl-001",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T22:20:26.142Z",
+      "createdAt": "2026-06-13T02:22:41.507Z"
+    },
+    {
+      "id": "send-040",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-2488",
+      "templateId": "tpl-002",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T06:06:13.855Z",
+      "createdAt": "2026-06-13T01:18:46.984Z"
+    },
+    {
+      "id": "send-041",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-4231",
+      "templateId": "tpl-001",
+      "status": "sent",
+      "retryCount": 2,
+      "errorMessage": "连接超时",
+      "sentAt": "2026-06-14T06:25:26.966Z",
+      "createdAt": "2026-06-13T05:53:17.349Z"
+    },
+    {
+      "id": "send-042",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-4646",
+      "templateId": "tpl-002",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T12:23:19.544Z",
+      "createdAt": "2026-06-13T00:03:13.032Z"
+    },
+    {
+      "id": "send-043",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-8582",
+      "templateId": "tpl-001",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T14:20:54.738Z",
+      "createdAt": "2026-06-14T09:42:10.832Z"
+    },
+    {
+      "id": "send-044",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-4691",
+      "templateId": "tpl-002",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T18:17:27.493Z",
+      "createdAt": "2026-06-13T06:37:37.304Z"
+    },
+    {
+      "id": "send-045",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-8430",
+      "templateId": "tpl-001",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T02:50:40.266Z",
+      "createdAt": "2026-06-13T03:45:09.732Z"
+    },
+    {
+      "id": "send-046",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-9082",
+      "templateId": "tpl-002",
+      "status": "sent",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T14:48:08.886Z",
+      "createdAt": "2026-06-12T13:02:27.141Z"
+    },
+    {
+      "id": "send-047",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-1438",
+      "templateId": "tpl-001",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T22:35:40.033Z",
+      "createdAt": "2026-06-14T03:50:35.757Z"
+    },
+    {
+      "id": "send-048",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-9751",
+      "templateId": "tpl-002",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T04:25:06.249Z",
+      "createdAt": "2026-06-14T00:26:18.974Z"
+    },
+    {
+      "id": "send-049",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-355",
+      "templateId": "tpl-001",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T02:12:42.908Z",
+      "createdAt": "2026-06-13T00:59:09.007Z"
+    },
+    {
+      "id": "send-050",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-4104",
+      "templateId": "tpl-002",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T14:42:18.438Z",
+      "createdAt": "2026-06-12T23:56:20.736Z"
+    },
+    {
+      "id": "send-051",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-2677",
+      "templateId": "tpl-001",
+      "status": "sent",
+      "retryCount": 2,
+      "errorMessage": "连接超时",
+      "sentAt": "2026-06-13T12:11:44.875Z",
+      "createdAt": "2026-06-12T20:41:43.587Z"
+    },
+    {
+      "id": "send-052",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-5384",
+      "templateId": "tpl-002",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T10:08:41.072Z",
+      "createdAt": "2026-06-12T11:36:42.027Z"
+    },
+    {
+      "id": "send-053",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-8781",
+      "templateId": "tpl-001",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T04:13:01.426Z",
+      "createdAt": "2026-06-13T02:41:52.360Z"
+    },
+    {
+      "id": "send-054",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-3974",
+      "templateId": "tpl-002",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T09:20:04.094Z",
+      "createdAt": "2026-06-13T04:58:10.046Z"
+    },
+    {
+      "id": "send-055",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-9687",
+      "templateId": "tpl-001",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T21:11:53.319Z",
+      "createdAt": "2026-06-12T21:26:38.776Z"
+    },
+    {
+      "id": "send-056",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-5344",
+      "templateId": "tpl-002",
+      "status": "sent",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T14:31:57.280Z",
+      "createdAt": "2026-06-13T12:12:27.626Z"
+    },
+    {
+      "id": "send-057",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-1939",
+      "templateId": "tpl-001",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T00:23:22.276Z",
+      "createdAt": "2026-06-12T19:05:45.294Z"
+    },
+    {
+      "id": "send-058",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-2875",
+      "templateId": "tpl-002",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T16:06:03.133Z",
+      "createdAt": "2026-06-12T18:47:50.489Z"
+    },
+    {
+      "id": "send-059",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-7903",
+      "templateId": "tpl-001",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T23:33:57.000Z",
+      "createdAt": "2026-06-13T11:09:40.963Z"
+    },
+    {
+      "id": "send-060",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-6532",
+      "templateId": "tpl-002",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T22:44:43.660Z",
+      "createdAt": "2026-06-14T08:28:30.356Z"
+    },
+    {
+      "id": "send-061",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-1140",
+      "templateId": "tpl-001",
+      "status": "sent",
+      "retryCount": 2,
+      "errorMessage": "连接超时",
+      "sentAt": "2026-06-13T15:07:31.619Z",
+      "createdAt": "2026-06-14T01:15:39.959Z"
+    },
+    {
+      "id": "send-062",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-2431",
+      "templateId": "tpl-002",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T02:12:42.509Z",
+      "createdAt": "2026-06-13T00:20:13.884Z"
+    },
+    {
+      "id": "send-063",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-5931",
+      "templateId": "tpl-001",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T11:18:05.190Z",
+      "createdAt": "2026-06-12T18:40:06.988Z"
+    },
+    {
+      "id": "send-064",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-853",
+      "templateId": "tpl-002",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T20:55:09.368Z",
+      "createdAt": "2026-06-12T15:30:25.434Z"
+    },
+    {
+      "id": "send-065",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-1747",
+      "templateId": "tpl-001",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T05:48:05.653Z",
+      "createdAt": "2026-06-13T09:45:52.883Z"
+    },
+    {
+      "id": "send-066",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-4003",
+      "templateId": "tpl-002",
+      "status": "sent",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T07:06:56.855Z",
+      "createdAt": "2026-06-13T22:42:12.433Z"
+    },
+    {
+      "id": "send-067",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-4143",
+      "templateId": "tpl-001",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T15:57:58.291Z",
+      "createdAt": "2026-06-13T06:01:10.581Z"
+    },
+    {
+      "id": "send-068",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-5136",
+      "templateId": "tpl-002",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T11:35:04.035Z",
+      "createdAt": "2026-06-14T00:20:55.641Z"
+    },
+    {
+      "id": "send-069",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-5688",
+      "templateId": "tpl-001",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T01:58:51.943Z",
+      "createdAt": "2026-06-14T00:46:56.735Z"
+    },
+    {
+      "id": "send-070",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-652",
+      "templateId": "tpl-002",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T22:39:22.689Z",
+      "createdAt": "2026-06-12T14:52:11.407Z"
+    },
+    {
+      "id": "send-071",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-415",
+      "templateId": "tpl-001",
+      "status": "sent",
+      "retryCount": 2,
+      "errorMessage": "连接超时",
+      "sentAt": "2026-06-13T10:03:12.549Z",
+      "createdAt": "2026-06-12T13:36:48.931Z"
+    },
+    {
+      "id": "send-072",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-9041",
+      "templateId": "tpl-002",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T03:29:39.151Z",
+      "createdAt": "2026-06-14T01:06:18.529Z"
+    },
+    {
+      "id": "send-073",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-5489",
+      "templateId": "tpl-001",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T15:34:16.793Z",
+      "createdAt": "2026-06-12T23:49:46.800Z"
+    },
+    {
+      "id": "send-074",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-7691",
+      "templateId": "tpl-002",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T18:00:45.347Z",
+      "createdAt": "2026-06-12T13:41:03.620Z"
+    },
+    {
+      "id": "send-075",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-6284",
+      "templateId": "tpl-001",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T18:26:02.816Z",
+      "createdAt": "2026-06-14T09:27:59.190Z"
+    },
+    {
+      "id": "send-076",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-4080",
+      "templateId": "tpl-002",
+      "status": "sent",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T15:08:05.886Z",
+      "createdAt": "2026-06-13T06:23:47.995Z"
+    },
+    {
+      "id": "send-077",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-8265",
+      "templateId": "tpl-001",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T00:38:19.668Z",
+      "createdAt": "2026-06-13T12:41:17.851Z"
+    },
+    {
+      "id": "send-078",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-1975",
+      "templateId": "tpl-002",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T00:35:47.840Z",
+      "createdAt": "2026-06-13T09:43:59.374Z"
+    },
+    {
+      "id": "send-079",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-5720",
+      "templateId": "tpl-001",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T02:28:35.213Z",
+      "createdAt": "2026-06-14T09:49:19.083Z"
+    },
+    {
+      "id": "send-080",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-4982",
+      "templateId": "tpl-002",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T13:49:23.365Z",
+      "createdAt": "2026-06-12T13:12:45.933Z"
+    },
+    {
+      "id": "send-081",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-9672",
+      "templateId": "tpl-001",
+      "status": "sent",
+      "retryCount": 2,
+      "errorMessage": "连接超时",
+      "sentAt": "2026-06-13T21:03:24.930Z",
+      "createdAt": "2026-06-13T18:00:21.925Z"
+    },
+    {
+      "id": "send-082",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-8102",
+      "templateId": "tpl-002",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T22:30:20.725Z",
+      "createdAt": "2026-06-13T06:41:59.105Z"
+    },
+    {
+      "id": "send-083",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-6690",
+      "templateId": "tpl-001",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T15:48:27.681Z",
+      "createdAt": "2026-06-13T01:07:10.641Z"
+    },
+    {
+      "id": "send-084",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-1447",
+      "templateId": "tpl-002",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T08:40:07.098Z",
+      "createdAt": "2026-06-12T18:21:12.494Z"
+    },
+    {
+      "id": "send-085",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-7568",
+      "templateId": "tpl-001",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T14:04:42.710Z",
+      "createdAt": "2026-06-14T03:05:49.953Z"
+    },
+    {
+      "id": "send-086",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-9755",
+      "templateId": "tpl-002",
+      "status": "sent",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T10:03:12.200Z",
+      "createdAt": "2026-06-13T12:56:39.024Z"
+    },
+    {
+      "id": "send-087",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-7021",
+      "templateId": "tpl-001",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T20:58:07.774Z",
+      "createdAt": "2026-06-13T22:32:34.638Z"
+    },
+    {
+      "id": "send-088",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-4946",
+      "templateId": "tpl-002",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T10:48:25.783Z",
+      "createdAt": "2026-06-13T01:06:07.227Z"
+    },
+    {
+      "id": "send-089",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-3533",
+      "templateId": "tpl-001",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T10:13:42.075Z",
+      "createdAt": "2026-06-13T07:58:33.542Z"
+    },
+    {
+      "id": "send-090",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-1291",
+      "templateId": "tpl-002",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T01:38:15.600Z",
+      "createdAt": "2026-06-13T17:42:58.673Z"
+    },
+    {
+      "id": "send-091",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-9806",
+      "templateId": "tpl-001",
+      "status": "sent",
+      "retryCount": 2,
+      "errorMessage": "连接超时",
+      "sentAt": "2026-06-14T03:22:19.328Z",
+      "createdAt": "2026-06-14T04:11:33.587Z"
+    },
+    {
+      "id": "send-092",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-7447",
+      "templateId": "tpl-002",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T20:45:40.436Z",
+      "createdAt": "2026-06-13T04:35:20.287Z"
+    },
+    {
+      "id": "send-093",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-7606",
+      "templateId": "tpl-001",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T10:44:57.262Z",
+      "createdAt": "2026-06-13T09:11:43.199Z"
+    },
+    {
+      "id": "send-094",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-5195",
+      "templateId": "tpl-002",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T01:37:06.946Z",
+      "createdAt": "2026-06-13T05:52:32.970Z"
+    },
+    {
+      "id": "send-095",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-5752",
+      "templateId": "tpl-001",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T09:58:32.554Z",
+      "createdAt": "2026-06-12T23:02:19.819Z"
+    },
+    {
+      "id": "send-096",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-2381",
+      "templateId": "tpl-002",
+      "status": "sent",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T17:01:51.848Z",
+      "createdAt": "2026-06-12T15:01:16.372Z"
+    },
+    {
+      "id": "send-097",
+      "campaignId": "camp-001",
+      "channelType": "email",
+      "userId": "u-9899",
+      "templateId": "tpl-001",
+      "status": "delivered",
+      "retryCount": 0,
+      "sentAt": "2026-06-13T13:22:49.818Z",
+      "createdAt": "2026-06-13T17:07:51.376Z"
+    },
+    {
+      "id": "send-098",
+      "campaignId": "camp-001",
+      "channelType": "sms",
+      "userId": "u-5425",
+      "templateId": "tpl-002",
+      "status": "opened",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T05:36:52.953Z",
+      "createdAt": "2026-06-13T14:55:30.268Z"
+    },
+    {
+      "id": "send-099",
+      "campaignId": "camp-001",
+      "channelType": "push",
+      "userId": "u-7639",
+      "templateId": "tpl-001",
+      "status": "clicked",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T01:43:49.909Z",
+      "createdAt": "2026-06-12T23:57:33.688Z"
+    },
+    {
+      "id": "send-100",
+      "campaignId": "camp-001",
+      "channelType": "wechat",
+      "userId": "u-558",
+      "templateId": "tpl-002",
+      "status": "failed",
+      "retryCount": 0,
+      "sentAt": "2026-06-14T06:27:38.659Z",
+      "createdAt": "2026-06-13T19:35:02.293Z"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "appr-001",
+      "type": "campaign",
+      "businessId": "camp-005",
+      "businessData": {
+        "name": "双11预售活动",
+        "type": "scheduled"
+      },
+      "status": "pending",
+      "flowId": "flow-001",
+      "applicantId": "user-002",
+      "currentNodeId": "node-1",
+      "nodes": [
+        {
+          "id": "node-1",
+          "approvalId": "appr-001",
+          "nodeName": "部门主管审批",
+          "status": "pending"
+        },
+        {
+          "id": "node-2",
+          "approvalId": "appr-001",
+          "nodeName": "内容审核",
+          "status": "pending"
+        },
+        {
+          "id": "node-3",
+          "approvalId": "appr-001",
+          "nodeName": "预算审批",
+          "status": "pending"
+        }
+      ],
+      "createdAt": "2026-06-13T18:00:00.000Z"
+    },
+    {
+      "id": "appr-002",
+      "type": "template",
+      "businessId": "tpl-003",
+      "businessData": {
+        "name": "专属优惠券推送",
+        "channelType": "push"
+      },
+      "status": "pending",
+      "flowId": "flow-002",
+      "applicantId": "user-002",
+      "currentNodeId": "node-1",
+      "nodes": [
+        {
+          "id": "node-1",
+          "approvalId": "appr-002",
+          "nodeName": "内容审核",
+          "status": "pending"
+        }
+      ],
+      "createdAt": "2026-06-14T09:00:00.000Z"
+    }
+  ],
+  "scheduledJobs": [
+    {
+      "id": "job-001",
+      "name": "每日用户数据同步",
+      "type": "data_sync",
+      "cronExpression": "0 2 * * *",
+      "config": {
+        "source": "crm",
+        "target": "local"
+      },
+      "status": "active",
+      "lastRunAt": "2026-06-14T02:00:00.000Z",
+      "nextRunAt": "2026-06-15T02:00:00.000Z",
+      "createdBy": "user-001",
+      "createdAt": "2026-05-01T00:00:00.000Z"
+    },
+    {
+      "id": "job-002",
+      "name": "用户分群定时计算",
+      "type": "scheduled",
+      "cronExpression": "0 */4 * * *",
+      "config": {
+        "audienceIds": [
+          "aud-001",
+          "aud-002",
+          "aud-003"
+        ]
+      },
+      "status": "active",
+      "lastRunAt": "2026-06-14T12:00:00.000Z",
+      "nextRunAt": "2026-06-14T16:00:00.000Z",
+      "createdBy": "user-004",
+      "createdAt": "2026-05-10T00:00:00.000Z"
+    },
+    {
+      "id": "job-003",
+      "name": "报表生成任务",
+      "type": "scheduled",
+      "cronExpression": "0 8 * * 1",
+      "config": {
+        "reportType": "weekly",
+        "recipients": [
+          "manager@example.com"
+        ]
+      },
+      "status": "paused",
+      "lastRunAt": "2026-06-09T08:00:00.000Z",
+      "nextRunAt": "2026-06-16T08:00:00.000Z",
+      "createdBy": "user-004",
+      "createdAt": "2026-05-15T00:00:00.000Z"
+    },
+    {
+      "id": "job-004",
+      "name": "外部API数据拉取",
+      "type": "api",
+      "config": {
+        "url": "https://api.example.com/data",
+        "method": "GET",
+        "headers": {}
+      },
+      "status": "active",
+      "lastRunAt": "2026-06-14T10:30:00.000Z",
+      "createdBy": "user-001",
+      "createdAt": "2026-06-01T00:00:00.000Z"
+    }
+  ]
+}
