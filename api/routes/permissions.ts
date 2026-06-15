@@ -2,8 +2,9 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { v4 as uuidv4 } from 'uuid';
 import { db } from '../db/index.js';
-import { success, error } from '../utils/response.js';
+import { success, error, pagination } from '../utils/response.js';
 import { authMiddleware } from '../middleware/auth.js';
+import { hashPassword } from '../utils/password.js';
 import type { Organization, Role, User } from '../../shared/types.js';
 
 const router = Router();
@@ -17,6 +18,16 @@ function buildOrgTree(orgs: Organization[], parentId?: string): Organization[] {
     }));
 }
 
+router.get('/org-tree', authMiddleware, async (_req, res) => {
+  try {
+    await db.read();
+    const tree = buildOrgTree(db.data.organizations);
+    res.json(success(tree));
+  } catch {
+    res.status(500).json(error('获取组织架构失败'));
+  }
+});
+
 router.get('/organizations', authMiddleware, async (_req, res) => {
   try {
     await db.read();
@@ -24,6 +35,15 @@ router.get('/organizations', authMiddleware, async (_req, res) => {
     res.json(success(tree));
   } catch {
     res.status(500).json(error('获取组织架构失败'));
+  }
+});
+
+router.get('/list', authMiddleware, async (_req, res) => {
+  try {
+    await db.read();
+    res.json(success(db.data.permissions));
+  } catch {
+    res.status(500).json(error('获取权限列表失败'));
   }
 });
 
@@ -227,6 +247,11 @@ router.delete('/roles/:id', authMiddleware, async (req, res) => {
   }
 });
 
+function excludePassword(user: any): Omit<User, 'password'> {
+  const { password, ...rest } = user;
+  return rest;
+}
+
 router.get('/users', authMiddleware, async (req, res) => {
   try {
     const page = parseInt(req.query.page as string) || 1;
@@ -252,13 +277,13 @@ router.get('/users', authMiddleware, async (req, res) => {
 
     const total = users.length;
     const list = users.slice((page - 1) * pageSize, page * pageSize).map(u => ({
-      ...u,
+      ...excludePassword(u),
       role: db.data.roles.find(r => r.id === u.roleId),
       organization: db.data.organizations.find(o => o.id === u.organizationId),
       department: db.data.organizations.find(o => o.id === u.departmentId),
     }));
 
-    res.json(success({ list, total, page, pageSize }));
+    res.json(pagination(list, total, page, pageSize));
   } catch {
     res.status(500).json(error('获取用户列表失败'));
   }
@@ -271,7 +296,7 @@ const createUserSchema = z.object({
   roleId: z.string().min(1, '角色不能为空'),
   organizationId: z.string().min(1, '组织不能为空'),
   departmentId: z.string().min(1, '部门不能为空'),
-  password: z.string().min(6, '密码至少6位').optional(),
+  password: z.string().min(6, '密码至少6位'),
 });
 
 router.post('/users', authMiddleware, async (req, res) => {
@@ -285,9 +310,12 @@ router.post('/users', authMiddleware, async (req, res) => {
       return res.status(400).json(error('邮箱已存在'));
     }
 
+    const hashedPassword = await hashPassword(password);
+
     const newUser = {
       id: `user-${uuidv4().slice(0, 8)}`,
       ...data,
+      password: hashedPassword,
       status: 'active',
       createdAt: now,
     } as User;
@@ -295,7 +323,8 @@ router.post('/users', authMiddleware, async (req, res) => {
     db.data.users.push(newUser);
     await db.write();
 
-    res.json(success(newUser, '用户创建成功'));
+    const { password: _, ...userWithoutPassword } = newUser;
+    res.json(success(userWithoutPassword, '用户创建成功'));
   } catch (err) {
     if (err instanceof z.ZodError) {
       return res.status(400).json(error(err.errors[0].message));
@@ -316,18 +345,43 @@ router.put('/users/:id', authMiddleware, async (req, res) => {
       return res.status(404).json(error('用户不存在'));
     }
 
+    const updateData: any = { ...data };
+    if (password) {
+      updateData.password = await hashPassword(password);
+    }
+
     db.data.users[index] = {
       ...db.data.users[index],
-      ...data,
+      ...updateData,
     };
 
     await db.write();
-    res.json(success(db.data.users[index], '用户更新成功'));
+    const { password: _, ...userWithoutPassword } = db.data.users[index];
+    res.json(success(userWithoutPassword, '用户更新成功'));
   } catch (err) {
     if (err instanceof z.ZodError) {
       return res.status(400).json(error(err.errors[0].message));
     }
     res.status(500).json(error('更新用户失败'));
+  }
+});
+
+router.delete('/users/:id', authMiddleware, async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    await db.read();
+    const index = db.data.users.findIndex(u => u.id === id);
+    if (index === -1) {
+      return res.status(404).json(error('用户不存在'));
+    }
+
+    db.data.users.splice(index, 1);
+    await db.write();
+
+    res.json(success(null, '删除成功'));
+  } catch {
+    res.status(500).json(error('删除失败'));
   }
 });
 

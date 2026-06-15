@@ -1,5 +1,6 @@
 import { ButtonHTMLAttributes, ReactNode, forwardRef } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
+import { Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
@@ -29,18 +30,21 @@ interface ButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   children: ReactNode
+  icon?: ReactNode
+  loading?: boolean
 }
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, children, disabled, onClick, ...props }, ref) => {
+  ({ className, variant, size, children, disabled, onClick, icon, loading, ...props }, ref) => {
     return (
       <button
         ref={ref}
         className={cn(buttonVariants({ variant, size }), className)}
-        disabled={disabled}
+        disabled={disabled || loading}
         onClick={onClick}
         {...props}
       >
+        {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : icon}
         {children}
       </button>
     )

@@ -9,7 +9,7 @@ import type { ScheduledJob } from '../../shared/types.js';
 
 const router = Router();
 
-router.get('/jobs', authMiddleware, async (req, res) => {
+router.get('/', authMiddleware, async (req, res) => {
   try {
     const page = parseInt(req.query.page as string) || 1;
     const pageSize = parseInt(req.query.pageSize as string) || 10;
@@ -38,7 +38,7 @@ router.get('/jobs', authMiddleware, async (req, res) => {
   }
 });
 
-router.get('/jobs/:id', authMiddleware, async (req, res) => {
+router.get('/:id', authMiddleware, async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -65,7 +65,7 @@ const createJobSchema = z.object({
   config: z.record(z.any()).default({}),
 });
 
-router.post('/jobs', authMiddleware, async (req, res) => {
+router.post('/', authMiddleware, async (req, res) => {
   try {
     const data = createJobSchema.parse(req.body);
     const now = new Date().toISOString();
@@ -91,7 +91,7 @@ router.post('/jobs', authMiddleware, async (req, res) => {
   }
 });
 
-router.put('/jobs/:id', authMiddleware, async (req, res) => {
+router.put('/:id', authMiddleware, async (req, res) => {
   try {
     const { id } = req.params;
     const data = createJobSchema.partial().parse(req.body);
@@ -118,7 +118,7 @@ router.put('/jobs/:id', authMiddleware, async (req, res) => {
   }
 });
 
-router.delete('/jobs/:id', authMiddleware, async (req, res) => {
+router.delete('/:id', authMiddleware, async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -138,7 +138,7 @@ router.delete('/jobs/:id', authMiddleware, async (req, res) => {
   }
 });
 
-router.post('/jobs/:id/run', authMiddleware, async (req, res) => {
+router.post('/:id/execute', authMiddleware, async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -156,13 +156,13 @@ router.post('/jobs/:id/run', authMiddleware, async (req, res) => {
       console.log(`任务 ${id} 执行完成`);
     }, 1000);
 
-    res.json(success(null, '任务已触发执行'));
+    res.json(success(db.data.scheduledJobs[index], '任务已触发执行'));
   } catch {
     res.status(500).json(error('执行任务失败'));
   }
 });
 
-router.post('/jobs/:id/pause', authMiddleware, async (req, res) => {
+router.post('/:id/pause', authMiddleware, async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -185,7 +185,7 @@ router.post('/jobs/:id/pause', authMiddleware, async (req, res) => {
   }
 });
 
-router.get('/jobs/:id/logs', authMiddleware, async (req, res) => {
+router.get('/:id/logs', authMiddleware, async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -195,20 +195,13 @@ router.get('/jobs/:id/logs', authMiddleware, async (req, res) => {
       const success = Math.random() > 0.1;
       return {
         id: `log-${i}`,
-        jobId: id,
-        startTime: date.toISOString(),
-        endTime: new Date(date.getTime() + Math.random() * 60000).toISOString(),
+        time: date.toISOString(),
         status: success ? 'success' : 'failed',
-        duration: Math.floor(Math.random() * 60000),
         message: success ? '执行成功' : '执行失败：连接超时',
-        recordsProcessed: success ? Math.floor(Math.random() * 10000) : 0,
       };
     });
 
-    res.json(success({
-      list: logs,
-      total: logs.length,
-    }));
+    res.json(success(logs));
   } catch {
     res.status(500).json(error('获取任务日志失败'));
   }

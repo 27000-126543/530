@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import axios from 'axios';
+import { auth } from '@/api/index.js';
 import type { User } from '../../shared/types.js';
 
 interface AuthState {
@@ -7,10 +7,11 @@ interface AuthState {
   token: string | null;
   isAuthenticated: boolean;
   loading: boolean;
+  initialized: boolean;
   login: (email: string, password: string) => Promise<void>;
-  logout: () => void;
+  logout: () => Promise<void>;
   updateUser: (user: Partial<User>) => void;
-  checkAuth: () => void;
+  checkAuth: () => Promise<void>;
 }
 
 const TOKEN_KEY = 'auth_token';
@@ -20,25 +21,28 @@ export const useAuthStore = create<AuthState>((set) => ({
   token: null,
   isAuthenticated: false,
   loading: false,
+  initialized: false,
 
   login: async (email: string, password: string) => {
     set({ loading: true });
     try {
-      const response = await axios.post('/api/auth/login', { email, password });
-      const { token, user } = response.data.data;
+      const { token, user } = await auth.login({ email, password });
       localStorage.setItem(TOKEN_KEY, token);
-      axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-      set({ user, token, isAuthenticated: true, loading: false });
+      set({ user, token, isAuthenticated: true, loading: false, initialized: true });
     } catch (error) {
-      set({ loading: false });
+      set({ loading: false, initialized: true });
       throw error;
     }
   },
 
-  logout: () => {
-    localStorage.removeItem(TOKEN_KEY);
-    delete axios.defaults.headers.common['Authorization'];
-    set({ user: null, token: null, isAuthenticated: false });
+  logout: async () => {
+    set({ loading: true });
+    try {
+      await auth.logout().catch(() => {});
+    } finally {
+      localStorage.removeItem(TOKEN_KEY);
+      set({ user: null, token: null, isAuthenticated: false, loading: false });
+    }
   },
 
   updateUser: (userData: Partial<User>) => {
@@ -47,11 +51,19 @@ export const useAuthStore = create<AuthState>((set) => ({
     }));
   },
 
-  checkAuth: () => {
+  checkAuth: async () => {
     const token = localStorage.getItem(TOKEN_KEY);
-    if (token) {
-      axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-      set({ token, isAuthenticated: true });
+    if (!token) {
+      set({ initialized: true, isAuthenticated: false });
+      return;
+    }
+    set({ token, isAuthenticated: true, initialized: false });
+    try {
+      const user = await auth.getCurrentUser();
+      set({ user, initialized: true });
+    } catch {
+      localStorage.removeItem(TOKEN_KEY);
+      set({ user: null, token: null, isAuthenticated: false, initialized: true });
     }
   },
 }));

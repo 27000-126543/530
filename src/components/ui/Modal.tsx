@@ -2,6 +2,18 @@ import { ReactNode, useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
+type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl'
+
+const sizeClasses: Record<ModalSize, string> = {
+  sm: 'max-w-sm',
+  md: 'max-w-md',
+  lg: 'max-w-lg',
+  xl: 'max-w-xl',
+  '2xl': 'max-w-2xl',
+  '3xl': 'max-w-3xl',
+  '4xl': 'max-w-4xl',
+}
+
 interface ModalProps {
   open: boolean
   onClose: () => void
@@ -9,9 +21,10 @@ interface ModalProps {
   children: ReactNode
   footer?: ReactNode
   className?: string
+  size?: ModalSize
 }
 
-export default function Modal({ open, onClose, title, children, footer, className }: ModalProps) {
+export default function Modal({ open, onClose, title, children, footer, className, size = 'lg' }: ModalProps) {
   const overlayRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -49,6 +62,7 @@ export default function Modal({ open, onClose, title, children, footer, classNam
       <div
         className={cn(
           'modal-content glass-card',
+          sizeClasses[size],
           className
         )}
         onClick={(e) => e.stopPropagation()}

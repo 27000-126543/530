@@ -125,11 +125,15 @@ export interface Channel {
   id: string;
   name: string;
   type: ChannelType;
+  description?: string;
   status: ChannelStatus;
   config: Record<string, any>;
   dailyLimit: number;
   usedToday: number;
+  rateLimit?: number;
+  createdBy?: string;
   createdAt: string;
+  updatedAt?: string;
 }
 
 export type TemplateStatus = 'draft' | 'pending' | 'approved' | 'rejected';
@@ -195,19 +199,27 @@ export interface SendRecord {
   id: string;
   campaignId: string;
   campaign?: Campaign;
+  channelId?: string;
   channelType: ChannelType;
+  audienceId?: string;
   userId: string;
   user?: User;
+  phone?: string;
+  email?: string;
   templateId: string;
   template?: Template;
+  content?: string;
   status: SendRecordStatus;
   retryCount: number;
   errorMessage?: string;
+  failedReason?: string;
+  scheduledAt?: string;
   sentAt?: string;
   deliveredAt?: string;
   openedAt?: string;
   clickedAt?: string;
   createdAt: string;
+  updatedAt?: string;
 }
 
 export type ApprovalType = 'campaign' | 'template' | 'budget';

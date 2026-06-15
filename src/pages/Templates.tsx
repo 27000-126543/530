@@ -21,7 +21,14 @@ import {
   MessageCircle,
   Bot,
   Link2,
-  Share2
+  Share2,
+  Smartphone,
+  Users,
+  Briefcase,
+  Zap,
+  Phone,
+  MessageSquareText,
+  Inbox,
 } from 'lucide-react'
 import { format } from 'date-fns'
 import DataTable from '@/components/ui/DataTable'
@@ -32,9 +39,19 @@ import { templates as templatesApi } from '@/api'
 import type { Template, TemplateVersion, ChannelType, TemplateStatus } from '../../shared/types'
 import { cn } from '@/lib/utils'
 
+const TEMPLATE_CHANNEL_TYPES: readonly [ChannelType, ...ChannelType[]] = [
+  'email',
+  'sms',
+  'push',
+  'wechat',
+  'dingtalk',
+  'webhook',
+  'other',
+]
+
 const templateSchema = z.object({
   name: z.string().min(1, '模板名称不能为空'),
-  channelType: z.enum(['email', 'sms', 'push', 'wechat', 'dingtalk', 'webhook', 'other']),
+  channelType: z.enum(TEMPLATE_CHANNEL_TYPES),
   category: z.string().min(1, '请选择模板分类'),
   content: z.string().min(1, '模板内容不能为空'),
   variables: z.array(z.object({
@@ -51,7 +68,7 @@ const channelTypeOptions = [
   { value: 'all', label: '全部渠道', icon: Share2 },
   { value: 'email', label: '邮件', icon: Mail },
   { value: 'sms', label: '短信', icon: MessageSquare },
-  { value: 'push', label: '推送', icon: Bell },
+  { value: 'push', label: '推送通知', icon: Bell },
   { value: 'wechat', label: '微信', icon: MessageCircle },
   { value: 'dingtalk', label: '钉钉', icon: Bot },
   { value: 'webhook', label: 'Webhook', icon: Link2 },
@@ -71,11 +88,42 @@ const categoryOptions = [
   { value: 'notification', label: '通知提醒' },
   { value: 'transaction', label: '事务通知' },
   { value: 'welcome', label: '欢迎邮件' },
+  { value: '用户运营', label: '用户运营' },
+  { value: '用户关怀', label: '用户关怀' },
+  { value: '系统通知', label: '系统通知' },
+  { value: '安全验证', label: '安全验证' },
+  { value: '服务通知', label: '服务通知' },
   { value: 'other', label: '其他' },
 ]
 
 const getChannelTypeInfo = (type: ChannelType | 'all') => {
   return channelTypeOptions.find(opt => opt.value === type) || channelTypeOptions[0]
+}
+
+const getChannelTypeColorClass = (type: ChannelType): string => {
+  const colors: Record<ChannelType, string> = {
+    email: 'bg-blue-500/20 text-blue-400',
+    sms: 'bg-green-500/20 text-green-400',
+    push: 'bg-purple-500/20 text-purple-400',
+    wechat: 'bg-green-600/20 text-green-400',
+    dingtalk: 'bg-blue-600/20 text-blue-400',
+    webhook: 'bg-orange-500/20 text-orange-400',
+    other: 'bg-gray-500/20 text-gray-400',
+  }
+  return colors[type] || colors.other
+}
+
+const getChannelTypePlaceholder = (type: ChannelType): string => {
+  const placeholders: Record<ChannelType, string> = {
+    email: '请输入 HTML 内容或使用 {{变量名}} 插入动态内容，支持 HTML 标签...',
+    sms: '请输入短信内容，长度控制在70字以内，使用 {{变量名}} 插入动态内容...',
+    push: '请输入推送标题和内容，使用 {{变量名}} 插入动态内容，建议不超过50字...',
+    wechat: '请输入微信模板消息内容，支持 Markdown 和 {{变量名}}...',
+    dingtalk: '请输入钉钉消息内容，支持 Markdown 格式和 {{变量名}}...',
+    webhook: '请输入 Webhook 请求体 (JSON格式)，使用 {{变量名}} 插入动态值...',
+    other: '请输入自定义渠道消息内容，使用 {{变量名}}...',
+  }
+  return placeholders[type] || placeholders.other
 }
 
 export default function Templates() {
@@ -261,6 +309,71 @@ export default function Templates() {
       )
     }
 
+    if (previewTemplate?.channelType === 'wechat') {
+      return (
+        <div className="bg-gradient-to-br from-green-600/20 to-green-500/10 border border-green-500/30 rounded-lg p-5 max-w-md mx-auto">
+          <div className="flex items-center gap-2 mb-3 pb-2 border-b border-green-500/20">
+            <MessageCircle className="w-4 h-4 text-green-400" />
+            <span className="text-xs text-green-400/80">微信</span>
+          </div>
+          <div className="text-green-400 text-sm whitespace-pre-wrap">
+            {previewContent}
+          </div>
+        </div>
+      )
+    }
+
+    if (previewTemplate?.channelType === 'dingtalk') {
+      return (
+        <div className="bg-gradient-to-br from-sky-600/20 to-blue-500/10 border border-sky-500/30 rounded-lg p-5 max-w-md mx-auto">
+          <div className="flex items-center gap-2 mb-3 pb-2 border-b border-sky-500/20">
+            <Bot className="w-4 h-4 text-sky-400" />
+            <span className="text-xs text-sky-400/80">钉钉</span>
+          </div>
+          <div className="text-sky-300 text-sm whitespace-pre-wrap">
+            {previewContent}
+          </div>
+        </div>
+      )
+    }
+
+    if (previewTemplate?.channelType === 'other') {
+      return (
+        <div className="bg-gradient-to-br from-slate-600/20 to-gray-500/10 border border-slate-500/30 rounded-lg p-5 max-w-md mx-auto">
+          <div className="text-slate-300 text-sm whitespace-pre-wrap">
+            {previewContent}
+          </div>
+        </div>
+      )
+    }
+
+    if (previewTemplate?.channelType === 'push') {
+      return (
+        <div className="bg-gradient-to-br from-indigo-600/20 to-purple-500/10 border border-indigo-500/30 rounded-lg p-5 max-w-md mx-auto">
+          <div className="flex items-start gap-3">
+            <Bell className="w-5 h-5 text-indigo-400 mt-1 flex-shrink-0" />
+            <div className="flex-1">
+              <div className="text-xs text-indigo-400/60 mb-1">通知预览</div>
+              <div className="text-indigo-300 text-sm whitespace-pre-wrap">
+                {previewContent}
+              </div>
+            </div>
+          </div>
+        </div>
+      )
+    }
+
+    if (previewTemplate?.channelType === 'webhook') {
+      return (
+        <div className="bg-white rounded-lg p-6 text-gray-800">
+          <div className="text-xs text-gray-500 mb-2 pb-2 border-b border-gray-200">Webhook Request Body</div>
+          <pre className="text-xs font-mono bg-gray-50 p-3 rounded overflow-x-auto">
+            {previewContent}
+          </pre>
+        </div>
+      )
+    }
+
     return (
       <div className="bg-white/5 rounded-lg p-4 text-white">
         <pre className="whitespace-pre-wrap text-sm">{previewContent}</pre>
@@ -289,13 +402,7 @@ export default function Templates() {
           <div className="flex items-center gap-2">
           <span className={cn(
             'w-8 h-8 rounded-lg flex items-center justify-center',
-            row.channelType === 'email' && 'bg-blue-500/20 text-blue-400',
-            row.channelType === 'sms' && 'bg-green-500/20 text-green-400',
-            row.channelType === 'push' && 'bg-purple-500/20 text-purple-400',
-            row.channelType === 'wechat' && 'bg-green-600/20 text-green-400',
-            row.channelType === 'dingtalk' && 'bg-blue-600/20 text-blue-400',
-            row.channelType === 'webhook' && 'bg-orange-500/20 text-orange-400',
-            row.channelType === 'other' && 'bg-gray-500/20 text-gray-400',
+            getChannelTypeColorClass(row.channelType)
           )}>
             <ChannelIcon className="w-4 h-4" />
           </span>
@@ -534,9 +641,12 @@ export default function Templates() {
               className={cn('select-field', errors.channelType && 'border-red-500/50')}
             >
               {channelTypeOptions.filter(o => o.value !== 'all').map(opt => (
-                <option key={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{opt.label}</option>
               ))}
             </select>
+            {errors.channelType && (
+              <p className="mt-1 text-sm text-red-400">{String(errors.channelType?.message)}</p>
+            )}
           </div>
 
           <div>
@@ -551,6 +661,9 @@ export default function Templates() {
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
               ))}
             </select>
+            {errors.category && (
+              <p className="mt-1 text-sm text-red-400">{errors.category.message}</p>
+            )}
           </div>
         </div>
 
@@ -564,11 +677,7 @@ export default function Templates() {
               'input-field min-h-[300px] font-mono text-sm resize-none',
               errors.content && 'border-red-500/50'
             )}
-            placeholder={
-              selectedChannelType === 'email'
-                ? '请输入 HTML 内容或使用 {{变量名}} 插入动态内容...'
-                : '请输入模板内容，使用 {{变量名}} 插入动态内容...'
-            }
+            placeholder={getChannelTypePlaceholder(selectedChannelType || 'email')}
           />
           {errors.content && (
             <p className="mt-1 text-sm text-red-400">{errors.content.message}</p>
@@ -594,6 +703,12 @@ export default function Templates() {
               <code className="px-2 py-1 bg-white/5 rounded text-xs text-cyan-400">
                 {'{{productName}}'}
               </code>
+              <code className="px-2 py-1 bg-white/5 rounded text-xs text-cyan-400">
+                {'{{amount}}'}
+              </code>
+              <code className="px-2 py-1 bg-white/5 rounded text-xs text-cyan-400">
+                {'{{verifyCode}}'}
+              </code>
             </div>
           </div>
         </div>
@@ -603,7 +718,7 @@ export default function Templates() {
       <Modal
         open={previewModalOpen}
         onClose={() => setPreviewModalOpen(false)}
-        title={`预览 - ${previewTemplate?.name}`}
+        title={`预览 - ${previewTemplate?.name || ''}`}
         className="max-w-3xl"
       >
         {renderPreviewContent()}
@@ -612,7 +727,7 @@ export default function Templates() {
       <Modal
         open={versionModalOpen}
         onClose={() => setVersionModalOpen(false)}
-        title={`版本历史 - ${previewTemplate?.name}`}
+        title={`版本历史 - ${previewTemplate?.name || ''}`}
         className="max-w-2xl"
       >
         {versionsLoading ? (

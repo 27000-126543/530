@@ -26,7 +26,7 @@ import type {
 } from '../../shared/types.js';
 
 interface LoginData {
-  username: string;
+  email: string;
   password: string;
 }
 

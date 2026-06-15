@@ -6,7 +6,7 @@ import axios, {
 } from 'axios';
 import type { ApiResponse } from '../../shared/types.js';
 
-const TOKEN_KEY = 'token';
+const TOKEN_KEY = 'auth_token';
 
 const getToken = (): string | null => {
   if (typeof window !== 'undefined') {
@@ -22,7 +22,7 @@ const clearAuth = (): void => {
 };
 
 const axiosInstance: AxiosInstance = axios.create({
-  baseURL: 'http://localhost:3001/api',
+  baseURL: 'http://localhost:3002/api',
   timeout: 30000,
   headers: {
     'Content-Type': 'application/json',

@@ -1,6 +1,7 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Toaster } from "sonner";
 import { useEffect } from "react";
+import { Loader2 } from "lucide-react";
 import { useAuthStore } from "@/store/authStore";
 import Login from "@/pages/Login";
 import Dashboard from "@/pages/Dashboard";
@@ -19,14 +20,44 @@ interface ProtectedRouteProps {
   children: React.ReactNode;
 }
 
+function LoadingScreen() {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
+      <div className="text-center">
+        <Loader2 className="w-12 h-12 text-blue-500 animate-spin mx-auto mb-4" />
+        <p className="text-gray-400 text-sm">正在加载系统...</p>
+      </div>
+    </div>
+  );
+}
+
 function ProtectedRoute({ children }: ProtectedRouteProps) {
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, initialized } = useAuthStore();
+  const location = useLocation();
+
+  if (!initialized) {
+    return <LoadingScreen />;
+  }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   }
 
   return <Layout>{children}</Layout>;
+}
+
+function PublicRoute({ children }: ProtectedRouteProps) {
+  const { isAuthenticated, initialized } = useAuthStore();
+
+  if (!initialized) {
+    return <LoadingScreen />;
+  }
+
+  if (isAuthenticated) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return <>{children}</>;
 }
 
 export default function App() {
@@ -51,7 +82,14 @@ export default function App() {
       />
       <Routes>
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/login" element={<Login />} />
+        <Route
+          path="/login"
+          element={
+            <PublicRoute>
+              <Login />
+            </PublicRoute>
+          }
+        />
         <Route
           path="/dashboard"
           element={

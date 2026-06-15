@@ -37,9 +37,10 @@ router.get('/overview', authMiddleware, async (_req, res) => {
   }
 });
 
-router.post('/funnel', authMiddleware, async (req, res) => {
+const handleFunnel = async (req: any, res: any) => {
   try {
-    const { events } = req.body as { events: string[] };
+    const params = req.method === 'GET' ? req.query : req.body;
+    const { events } = params as { events: string[] };
     
     await db.read();
     
@@ -57,18 +58,19 @@ router.post('/funnel', authMiddleware, async (req, res) => {
       { name: '完成转化', value: converted, rate: clicked > 0 ? Math.round((converted / clicked) * 100) : 0 },
     ];
 
-    res.json(success({
-      funnelData,
-      events,
-    }));
+    res.json(success(funnelData));
   } catch {
     res.status(500).json(error('漏斗分析失败'));
   }
-});
+};
 
-router.post('/attribution', authMiddleware, async (req, res) => {
+router.get('/funnel', authMiddleware, handleFunnel);
+router.post('/funnel', authMiddleware, handleFunnel);
+
+const handleAttribution = async (req: any, res: any) => {
   try {
-    const { model = 'last_touch' } = req.body as { model: string };
+    const params = req.method === 'GET' ? req.query : req.body;
+    const { model = 'last_touch' } = params as { model: string };
     
     await db.read();
 
@@ -80,15 +82,14 @@ router.post('/attribution', authMiddleware, async (req, res) => {
       { channel: '钉钉通知', contribution: model === 'first_touch' ? 5 : 5, value: 250000 },
     ];
 
-    res.json(success({
-      model,
-      attributionData,
-      totalValue: attributionData.reduce((sum, d) => sum + d.value, 0),
-    }));
+    res.json(success(attributionData));
   } catch {
     res.status(500).json(error('渠道归因分析失败'));
   }
-});
+};
+
+router.get('/attribution', authMiddleware, handleAttribution);
+router.post('/attribution', authMiddleware, handleAttribution);
 
 router.get('/realtime', authMiddleware, async (_req, res) => {
   try {
@@ -124,7 +125,7 @@ router.get('/realtime', authMiddleware, async (_req, res) => {
   }
 });
 
-router.post('/custom', authMiddleware, async (req, res) => {
+router.post('/query', authMiddleware, async (req, res) => {
   try {
     const { dimensions = [], metrics = [], filters = {} } = req.body;
     
@@ -137,7 +138,7 @@ router.post('/custom', authMiddleware, async (req, res) => {
         delivered: Math.floor(Math.random() * 9000 + 4500),
         opened: Math.floor(Math.random() * 4500 + 2000),
         clicked: Math.floor(Math.random() * 1500 + 500),
-        channel: ['email', 'sms', 'push', 'wechat'][i % 4],
+        channel: ['email', 'sms', 'push', 'wechat', 'dingtalk', 'webhook', 'other'][i % 7],
       };
     });
 

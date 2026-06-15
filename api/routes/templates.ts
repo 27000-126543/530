@@ -9,9 +9,19 @@ import type { Template, TemplateVersion } from '../../shared/types.js';
 
 const router = Router();
 
+const TEMPLATE_CHANNEL_TYPES: readonly [string, ...string[]] = [
+  'email',
+  'sms',
+  'push',
+  'wechat',
+  'dingtalk',
+  'webhook',
+  'other',
+];
+
 const createTemplateSchema = z.object({
   name: z.string().min(1, '模板名称不能为空'),
-  channelType: z.enum(['email', 'sms', 'push', 'wechat', 'dingtalk', 'webhook', 'other']),
+  channelType: z.enum(TEMPLATE_CHANNEL_TYPES),
   category: z.string().optional(),
   content: z.string().min(1, '模板内容不能为空'),
   variables: z.array(z.any()).default([]),
@@ -51,28 +61,6 @@ router.get('/', authMiddleware, async (req, res) => {
     res.json(pagination(list, total, page, pageSize));
   } catch {
     res.status(500).json(error('获取模板列表失败'));
-  }
-});
-
-router.get('/:id', authMiddleware, async (req, res) => {
-  try {
-    const { id } = req.params;
-    
-    await db.read();
-    const template = db.data.templates.find(t => t.id === id);
-    
-    if (!template) {
-      return res.status(404).json(error('模板不存在'));
-    }
-
-    const templateWithCreator = {
-      ...template,
-      creator: db.data.users.find(u => u.id === template.createdBy),
-    };
-
-    res.json(success(templateWithCreator));
-  } catch {
-    res.status(500).json(error('获取模板详情失败'));
   }
 });
 
@@ -116,75 +104,7 @@ router.post('/', authMiddleware, async (req, res) => {
   }
 });
 
-router.put('/:id', authMiddleware, async (req, res) => {
-  try {
-    const { id } = req.params;
-    const data = createTemplateSchema.partial().parse(req.body);
-
-    await db.read();
-    const index = db.data.templates.findIndex(t => t.id === id);
-    
-    if (index === -1) {
-      return res.status(404).json(error('模板不存在'));
-    }
-
-    const template = db.data.templates[index];
-    const newVersion = template.version + 1;
-
-    db.data.templates[index] = {
-      ...template,
-      ...data,
-      version: newVersion,
-      updatedAt: new Date().toISOString(),
-    };
-
-    const newVersionRecord: TemplateVersion = {
-      id: `tv-${uuidv4().slice(0, 8)}`,
-      templateId: id,
-      version: newVersion,
-      content: data.content || template.content,
-      variables: data.variables || template.variables,
-      createdBy: (req as any).user!.userId,
-      createdAt: new Date().toISOString(),
-    };
-    db.data.templateVersions.push(newVersionRecord);
-
-    await db.write();
-    res.json(success(db.data.templates[index], '模板更新成功'));
-  } catch (err) {
-    if (err instanceof z.ZodError) {
-      return res.status(400).json(error(err.errors[0].message));
-    }
-    res.status(500).json(error('更新模板失败'));
-  }
-});
-
-router.delete('/:id', authMiddleware, async (req, res) => {
-  try {
-    const { id } = req.params;
-
-    await db.read();
-    const index = db.data.templates.findIndex(t => t.id === id);
-    
-    if (index === -1) {
-      return res.status(404).json(error('模板不存在'));
-    }
-
-    const template = db.data.templates[index];
-    if (template.status === 'approved') {
-      return res.status(400).json(error('已审核的模板不能删除'));
-    }
-
-    db.data.templates.splice(index, 1);
-    await db.write();
-
-    res.json(success(null, '模板删除成功'));
-  } catch {
-    res.status(500).json(error('删除模板失败'));
-  }
-});
-
-router.post('/:id/submit', authMiddleware, async (req, res) => {
+router.post('/:id/submit-approval', authMiddleware, async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -247,10 +167,13 @@ const previewSchema = z.object({
   variables: z.record(z.any()).default({}),
 });
 
-router.post('/:id/preview', authMiddleware, async (req, res) => {
+const handlePreview = async (req: any, res: any) => {
   try {
     const { id } = req.params;
-    const { variables } = previewSchema.parse(req.body);
+    const data = req.method === 'GET' 
+      ? { variables: req.query.variables ? JSON.parse(req.query.variables as string) : {} }
+      : req.body;
+    const { variables } = previewSchema.parse(data);
 
     await db.read();
     const template = db.data.templates.find(t => t.id === id);
@@ -278,6 +201,99 @@ router.post('/:id/preview', authMiddleware, async (req, res) => {
       return res.status(400).json(error(err.errors[0].message));
     }
     res.status(500).json(error('预览失败'));
+  }
+};
+
+router.get('/:id/preview', authMiddleware, handlePreview);
+router.post('/:id/preview', authMiddleware, handlePreview);
+
+router.get('/:id', authMiddleware, async (req, res) => {
+  try {
+    const { id } = req.params;
+    
+    await db.read();
+    const template = db.data.templates.find(t => t.id === id);
+    
+    if (!template) {
+      return res.status(404).json(error('模板不存在'));
+    }
+
+    const templateWithCreator = {
+      ...template,
+      creator: db.data.users.find(u => u.id === template.createdBy),
+    };
+
+    res.json(success(templateWithCreator));
+  } catch {
+    res.status(500).json(error('获取模板详情失败'));
+  }
+});
+
+router.put('/:id', authMiddleware, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const data = createTemplateSchema.partial().parse(req.body);
+
+    await db.read();
+    const index = db.data.templates.findIndex(t => t.id === id);
+    
+    if (index === -1) {
+      return res.status(404).json(error('模板不存在'));
+    }
+
+    const template = db.data.templates[index];
+    const newVersion = template.version + 1;
+
+    db.data.templates[index] = {
+      ...template,
+      ...data,
+      version: newVersion,
+      updatedAt: new Date().toISOString(),
+    } as Template;
+
+    const newVersionRecord: TemplateVersion = {
+      id: `tv-${uuidv4().slice(0, 8)}`,
+      templateId: id,
+      version: newVersion,
+      content: data.content || template.content,
+      variables: data.variables || template.variables,
+      createdBy: (req as any).user!.userId,
+      createdAt: new Date().toISOString(),
+    };
+    db.data.templateVersions.push(newVersionRecord);
+
+    await db.write();
+    res.json(success(db.data.templates[index], '模板更新成功'));
+  } catch (err) {
+    if (err instanceof z.ZodError) {
+      return res.status(400).json(error(err.errors[0].message));
+    }
+    res.status(500).json(error('更新模板失败'));
+  }
+});
+
+router.delete('/:id', authMiddleware, async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    await db.read();
+    const index = db.data.templates.findIndex(t => t.id === id);
+    
+    if (index === -1) {
+      return res.status(404).json(error('模板不存在'));
+    }
+
+    const template = db.data.templates[index];
+    if (template.status === 'approved') {
+      return res.status(400).json(error('已审核的模板不能删除'));
+    }
+
+    db.data.templates.splice(index, 1);
+    await db.write();
+
+    res.json(success(null, '模板删除成功'));
+  } catch {
+    res.status(500).json(error('删除模板失败'));
   }
 });
 
